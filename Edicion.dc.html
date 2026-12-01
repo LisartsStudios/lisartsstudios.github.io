@@ -67,6 +67,19 @@ html{scroll-behavior:smooth}
 @keyframes tira{from{transform:scaleY(1)}to{transform:scaleY(0)}}
 .tiras span{flex:1 1 0;background:#FF7A5C;transform-origin:50% 0;animation:tira .55s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--i) * 60ms + .1s)}
 @media (prefers-reduced-motion:reduce){.clipx,.trozo.corte{animation:none}.trozo.corte::before,.trozo.corte::after{display:none}.linea .txt{animation:none;clip-path:none}.linea .bloque,.cabezal-h{display:none}.entra,.mitad-d,.navaja,.rec,.beat,.corta,.cuchilla,.rueda,.bota{animation:none}.navaja{display:none}.cl{opacity:1;animation:none}.toma{animation:none}.toma:first-child{opacity:1}.btn,.clip,.bin{transition:none}.tiras{display:none}}
+.sc-deco{position:fixed;z-index:90;pointer-events:none}@media (prefers-reduced-motion:reduce){.sc-deco{display:none}}
+
+section ~ section{position:relative;opacity:clamp(0, calc(var(--k, 1) * 1.6), 1)}
+section ~ section::before,section ~ section::after{content:"";position:absolute;left:0;right:0;height:calc((1 - var(--k, 1)) * 50%);background:#071F24;z-index:6;pointer-events:none}
+section ~ section::before{top:0;border-bottom:calc(min(1, (1 - var(--k, 1)) * 40) * 2px) solid #FF7A5C}section ~ section::after{bottom:0;border-top:calc(min(1, (1 - var(--k, 1)) * 40) * 2px) solid #FF7A5C}
+.sc-ed{left:0;right:0;bottom:0;height:44px;background:rgba(6,25,29,.94);border-top:1.5px solid #164650;backdrop-filter:blur(6px)}
+.sc-ed .pista{position:absolute;left:150px;right:12px;top:8px;height:12px;display:flex;gap:2px}
+.sc-ed .pista2{top:24px;height:10px;opacity:.75}
+.sc-ed .pista span{flex:1;border-radius:3px}
+.sc-ed .ph{position:absolute;top:4px;bottom:4px;width:2px;margin-left:-1px;background:#FFFFFF;box-shadow:0 0 8px #FFFFFF;left:calc(150px + (100% - 162px) * var(--sc-p, 0))}
+.sc-ed .tc{position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;gap:8px;font:700 13px ui-monospace,monospace;color:#E8F4F6}
+.sc-ed .tc i{width:9px;height:9px;border-radius:50%;background:#FF7A5C;animation:scRec 1s steps(2) infinite}
+@keyframes scRec{50%{opacity:.2}}
 </style>
 
 </head>
@@ -246,6 +259,27 @@ function letras(t, desde) { return t.split('').map(function (c, k) { return { c:
 class Component extends DCLogic {
 componentDidMount() {
 var self = this;
+var SC = self.scCfg = { sel: "section ~ section", ez: "o", len: 0.6, deco: "<div class=\"sc-deco sc-ed\" style=\"position: fixed\"><span class=\"tc\"><i></i><b>00:00:00:00</b></span><span class=\"pista\"><span style=\"background:#22C3D6\"></span><span style=\"background:#FFD23F\"></span><span style=\"background:#FF7A5C\"></span><span style=\"background:#B79CFF\"></span><span style=\"background:#5EE6A8\"></span><span style=\"background:#22C3D6\"></span><span style=\"background:#FF7A5C\"></span><span style=\"background:#FFD23F\"></span></span><span class=\"pista pista2\"><span style=\"background:repeating-linear-gradient(90deg,#5EE6A8 0 2px,transparent 2px 4px)\"></span><span style=\"background:repeating-linear-gradient(90deg,#5EE6A8 0 2px,transparent 2px 4px)\"></span><span style=\"background:repeating-linear-gradient(90deg,#5EE6A8 0 2px,transparent 2px 4px)\"></span><span style=\"background:repeating-linear-gradient(90deg,#5EE6A8 0 2px,transparent 2px 4px)\"></span><span style=\"background:repeating-linear-gradient(90deg,#5EE6A8 0 2px,transparent 2px 4px)\"></span></span><span class=\"ph\"></span></div>", tick: function (d, p, y, v, vh) { var box = d.firstChild; var fr = Math.round(p * 95 * 24), s = Math.floor(fr / 24), f = fr % 24, m = Math.floor(s / 60); s = s % 60; var z = function (n) { return (n < 10 ? '0' : '') + n; };
+box.querySelector('b').textContent = '00:' + z(m) + ':' + z(s) + ':' + z(f); } };
+var scCl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+var scEZ = { o: function (x) { return 1 - Math.pow(1 - x, 3); }, l: function (x) { return x; }, b: function (x) { var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+var scReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var deco = document.createElement('div'); deco.className = 'sc-deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = SC.deco; document.body.appendChild(deco); self.scDeco = deco;
+var st = { y: window.scrollY || 0, v: 0 };
+var scPaso = function () {
+self.scRaf = requestAnimationFrame(scPaso);
+var vh = window.innerHeight || 800, de = document.documentElement;
+var y = Math.max(window.scrollY || 0, de.scrollTop || 0);
+var max = Math.max(1, de.scrollHeight - vh), p = scCl(y / max);
+st.v = st.v * .88 + Math.abs(y - st.y) * .12; st.y = y;
+de.style.setProperty('--sc-p', p.toFixed(4));
+var els = document.querySelectorAll(SC.sel);
+for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.top > vh * 1.3 || r.bottom < -vh * .3) { if (r.top > vh) els[i].style.setProperty('--k', '0'); continue; }
+var k = scReduce ? 1 : scEZ[SC.ez](scCl((vh * .97 - r.top) / (vh * SC.len))); els[i].style.setProperty('--k', k.toFixed(4)); }
+if (SC.tick && !scReduce) SC.tick(deco, p, y, st.v, vh);
+};
+this.scRaf = requestAnimationFrame(scPaso);
+
 this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); };
 window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
 var loop = function () {
@@ -298,7 +332,7 @@ document.addEventListener('pointermove', this.onMove, { passive: false });
 document.addEventListener('pointerup', this.onUp);
 document.addEventListener('pointercancel', this.onUp);
 }
-componentWillUnmount() { document.removeEventListener('pointerdown', this.onDown); document.removeEventListener('pointermove', this.onMove); document.removeEventListener('pointerup', this.onUp); document.removeEventListener('pointercancel', this.onUp); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); cancelAnimationFrame(this.raf); }
+componentWillUnmount() { cancelAnimationFrame(this.scRaf); if (this.scDeco && this.scDeco.parentNode) this.scDeco.parentNode.removeChild(this.scDeco);  document.removeEventListener('pointerdown', this.onDown); document.removeEventListener('pointermove', this.onMove); document.removeEventListener('pointerup', this.onUp); document.removeEventListener('pointercancel', this.onUp); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); cancelAnimationFrame(this.raf); }
 irA(i, frac) {
 var self = this; this.ultimo = null;
 this.setState({ sel: i });

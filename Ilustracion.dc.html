@@ -45,6 +45,13 @@ html{scroll-behavior:smooth}
 @keyframes cortina{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .cortina span{flex:1 1 0;background:#5EE6A8;transform-origin:0 50%;animation:cortina .6s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--i) * 70ms + .1s)}
 @media (prefers-reduced-motion:reduce){.entra,.boceto,.trazo,.relleno,.vineta,.capa-color,.lapiz-v,.visor{animation:none}.trazo{stroke-dashoffset:0}.relleno{opacity:1}.tinta{animation:none;clip-path:none}.punta,.lapiz-v,.cortina{display:none}.hoja,.btn{transition:none}}
+.sc-deco{position:fixed;z-index:90;pointer-events:none}@media (prefers-reduced-motion:reduce){.sc-deco{display:none}}
+
+.hoja img{-webkit-mask-image:linear-gradient(115deg,#000 calc(var(--k, 1) * 150% - 50%),rgba(0,0,0,.08) calc(var(--k, 1) * 150% - 22%),transparent calc(var(--k, 1) * 150% - 18%));mask-image:linear-gradient(115deg,#000 calc(var(--k, 1) * 150% - 50%),rgba(0,0,0,.08) calc(var(--k, 1) * 150% - 22%),transparent calc(var(--k, 1) * 150% - 18%));filter:grayscale(calc(1 - var(--k, 1)))}
+.sc-ilu{left:0;top:0;bottom:0;width:46px}
+.sc-ilu svg{width:100%;height:100%;display:block}
+.sc-ilu .punta{position:absolute;left:0;top:0;width:20px;height:44px;margin:-44px 0 0 -10px;background:linear-gradient(#5EE6A8 0 68%,#F2D2A9 68% 88%,#071F24 88%);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);border-radius:3px 3px 0 0}
+@media (max-width:700px){.sc-ilu{width:24px;opacity:.6}}
 </style>
 
 </head>
@@ -245,8 +252,29 @@ var STARS = [
 var ROTS = ['-2.5deg', '1.8deg', '-1deg', '2.6deg', '-1.8deg', '1deg', '-3deg', '2deg'];
 var TABS = [['Animacion.dc.html', 'Animación', '#22C3D6'], ['Motion.dc.html', 'Motion', '#FFD23F'], ['Edicion.dc.html', 'Edición', '#FF7A5C'], ['MusicVisuals.dc.html', 'Visualizers', '#B79CFF'], ['Ilustracion.dc.html', 'Ilustración', '#5EE6A8'], ['Landing.dc.html', 'Landings', '#E8F4F6']];
 class Component extends DCLogic {
-componentDidMount() { var self = this; this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
-componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
+componentDidMount() { var self = this;
+var SC = self.scCfg = { sel: ".hoja", ez: "o", len: 0.6, deco: "<div class=\"sc-deco sc-ilu\" style=\"position: fixed\"><svg viewBox=\"0 0 46 1000\" preserveAspectRatio=\"none\"><path d=\"M23 0 C 4 60, 42 120, 23 180 S 4 300, 23 360 S 42 480, 23 540 S 4 660, 23 720 S 42 840, 23 900 S 10 970, 23 1000\" fill=\"none\" stroke=\"#5EE6A8\" stroke-width=\"3\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" pathLength=\"1\" style=\"stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--sc-p, 0))\"></path></svg><span class=\"punta\"></span></div>", tick: function (d, p, y, v, vh) { var box = d.firstChild, path = box.querySelector('path'), pt = box.querySelector('.punta'); var L = path.getTotalLength(), q = path.getPointAtLength(L * p);
+pt.style.transform = 'translate(' + (q.x / 46 * box.clientWidth).toFixed(1) + 'px,' + (q.y / 1000 * vh).toFixed(1) + 'px) rotate(' + (Math.sin(Date.now() / 120) * 6).toFixed(1) + 'deg)'; } };
+var scCl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+var scEZ = { o: function (x) { return 1 - Math.pow(1 - x, 3); }, l: function (x) { return x; }, b: function (x) { var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+var scReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var deco = document.createElement('div'); deco.className = 'sc-deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = SC.deco; document.body.appendChild(deco); self.scDeco = deco;
+var st = { y: window.scrollY || 0, v: 0 };
+var scPaso = function () {
+self.scRaf = requestAnimationFrame(scPaso);
+var vh = window.innerHeight || 800, de = document.documentElement;
+var y = Math.max(window.scrollY || 0, de.scrollTop || 0);
+var max = Math.max(1, de.scrollHeight - vh), p = scCl(y / max);
+st.v = st.v * .88 + Math.abs(y - st.y) * .12; st.y = y;
+de.style.setProperty('--sc-p', p.toFixed(4));
+var els = document.querySelectorAll(SC.sel);
+for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.top > vh * 1.3 || r.bottom < -vh * .3) { if (r.top > vh) els[i].style.setProperty('--k', '0'); continue; }
+var k = scReduce ? 1 : scEZ[SC.ez](scCl((vh * .97 - r.top) / (vh * SC.len))); els[i].style.setProperty('--k', k.toFixed(4)); }
+if (SC.tick && !scReduce) SC.tick(deco, p, y, st.v, vh);
+};
+this.scRaf = requestAnimationFrame(scPaso);
+ this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
+componentWillUnmount() { cancelAnimationFrame(this.scRaf); if (this.scDeco && this.scDeco.parentNode) this.scDeco.parentNode.removeChild(this.scDeco);  window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
 renderVals() {
 var self = this, st = this.state || {};
 var filtro = st.filtro || 'todos';
