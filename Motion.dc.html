@@ -63,18 +63,6 @@ html{scroll-behavior:smooth}
 .caso-prev{position:relative;flex:0 0 auto;width:132px;aspect-ratio:16 / 9;border-radius:10px;overflow:hidden;background:#020B0D}
 .caso-prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){.pl{opacity:1;animation:none}.barrido,.entra,.trim,.giraCuad,.rebota,.cabezal,.deriva,.kf,.barra,.bota,.abre{animation:none}.scrub,.btn,.caso{transition:none}.revela{display:none}}
-.sc-deco{position:fixed;z-index:90;pointer-events:none}@media (prefers-reduced-motion:reduce){.sc-deco{display:none}}
-
-.scrub,.caso{translate:0 calc((1 - var(--k, 1)) * 90px);scale:calc(.82 + .18 * var(--k, 1));opacity:clamp(0, calc(var(--k, 1) * 2.2), 1)}
-.sc-mot{left:50%;bottom:16px;width:min(560px,calc(100vw - 32px));height:54px;margin-left:calc(min(560px,calc(100vw - 32px)) / -2);border-radius:14px;background:rgba(7,31,36,.9);border:1.5px solid #164650;backdrop-filter:blur(6px)}
-.sc-mot .regla{position:absolute;left:70px;right:16px;top:14px;height:26px;background:repeating-linear-gradient(90deg,#3E6E76 0 1px,transparent 1px 10%);background-size:100% 8px;background-repeat:repeat-x}
-.sc-mot .lin{position:absolute;left:70px;right:16px;top:32px;height:2px;background:#164650}
-.sc-mot .dk{position:absolute;top:27px;width:11px;height:11px;margin-left:-5.5px;background:#3E6E76;transform:rotate(45deg) scale(.8);transition:background .2s,transform .3s cubic-bezier(.3,1.8,.5,1)}
-.sc-mot .dk.on{background:#FFD23F;transform:rotate(45deg) scale(1.25)}
-.sc-mot .ph{position:absolute;top:8px;bottom:8px;width:2px;margin-left:-1px;background:#FF7A5C;left:calc(70px + (100% - 86px) * var(--sc-p, 0))}
-.sc-mot .ph::before{content:"";position:absolute;top:-2px;left:-5px;width:12px;height:8px;border-radius:2px;background:#FF7A5C}
-.sc-mot .tc{position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;font:700 12px ui-monospace,monospace;color:#FFD23F}
-@media (max-width:640px){.sc-mot{bottom:10px;height:46px}}
 </style>
 
 </head>
@@ -328,33 +316,8 @@ var v = el.querySelector('video'); if (v) { try { var q = v.play(); if (q && q.c
 }
 function letras(t, desde) { return t.split('').map(function (c, k) { return { c: c === ' ' ? ' ' : c, i: desde + k }; }); }
 class Component extends DCLogic {
-componentDidMount() { var self = this;
-var SC = self.scCfg = { sel: ".scrub, .caso", ez: "b", len: 0.55, deco: "<div class=\"sc-deco sc-mot\" style=\"position: fixed\"><span class=\"tc\">00:00</span><span class=\"regla\"></span><span class=\"lin\"></span><span class=\"dks\"></span><span class=\"ph\"></span></div>", tick: function (d, p, y, v, vh) { var box = d.firstChild, de = document.documentElement, max = Math.max(1, de.scrollHeight - vh);
-if (!box._n || box._t < Date.now() - 1500) { box._t = Date.now(); var cont = box.querySelector('.dks'); var its = document.querySelectorAll('.scrub, .caso'); var h = ''; box._pos = [];
-for (var i = 0; i < its.length; i++) { var r = its[i].getBoundingClientRect(); var q = Math.min(1, Math.max(0, (r.top + y - vh * .6) / max)); box._pos.push(q); h += '<span class="dk" style="left: calc(70px + (100% - 86px) * ' + q.toFixed(4) + ')"></span>'; }
-cont.innerHTML = h; box._n = 1; }
-var dks = box.querySelectorAll('.dk'); for (var j = 0; j < dks.length; j++) dks[j].classList.toggle('on', p >= box._pos[j] - .002);
-var s = p * 30, ss = Math.floor(s), ff = Math.floor((s - ss) * 24); box.querySelector('.tc').textContent = (ss < 10 ? '0' : '') + ss + ':' + (ff < 10 ? '0' : '') + ff; } };
-var scCl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
-var scEZ = { o: function (x) { return 1 - Math.pow(1 - x, 3); }, l: function (x) { return x; }, b: function (x) { var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
-var scReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var deco = document.createElement('div'); deco.className = 'sc-deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = SC.deco; document.body.appendChild(deco); self.scDeco = deco;
-var st = { y: window.scrollY || 0, v: 0 };
-var scPaso = function () {
-self.scRaf = requestAnimationFrame(scPaso);
-var vh = window.innerHeight || 800, de = document.documentElement;
-var y = Math.max(window.scrollY || 0, de.scrollTop || 0);
-var max = Math.max(1, de.scrollHeight - vh), p = scCl(y / max);
-st.v = st.v * .88 + Math.abs(y - st.y) * .12; st.y = y;
-de.style.setProperty('--sc-p', p.toFixed(4));
-var els = document.querySelectorAll(SC.sel);
-for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.top > vh * 1.3 || r.bottom < -vh * .3) { if (r.top > vh) els[i].style.setProperty('--k', '0'); continue; }
-var k = scReduce ? 1 : scEZ[SC.ez](scCl((vh * .97 - r.top) / (vh * SC.len))); els[i].style.setProperty('--k', k.toFixed(4)); }
-if (SC.tick && !scReduce) SC.tick(deco, p, y, st.v, vh);
-};
-this.scRaf = requestAnimationFrame(scPaso);
- this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
-componentWillUnmount() { cancelAnimationFrame(this.scRaf); if (this.scDeco && this.scDeco.parentNode) this.scDeco.parentNode.removeChild(this.scDeco);  window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
+componentDidMount() { var self = this; this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
+componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
 renderVals() {
 var self = this;
 var st = this.state || {};

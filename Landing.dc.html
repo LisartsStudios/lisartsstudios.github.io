@@ -39,16 +39,6 @@ html{scroll-behavior:smooth}
 .cortina{position:fixed;inset:0;z-index:300;pointer-events:none;background:#E8F4F6;animation:cierra .7s cubic-bezier(.7,0,.2,1) .15s both}
 @keyframes cierra{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
 @media (prefers-reduced-motion:reduce){.entra,.tl,.caret,.bloque,.mouse,.click,.boton-cta,.esqueleto{animation:none}.tl{opacity:1}.bloque{transform:none}.cortina{display:none}.web,.btn,.pantalla-web img.largo{transition:none}}
-.sc-deco{position:fixed;z-index:90;pointer-events:none}@media (prefers-reduced-motion:reduce){.sc-deco{display:none}}
-
-.web{translate:0 calc((1 - var(--k, 1)) * 60px);opacity:clamp(0, calc(var(--k, 1) * 2), 1)}
-.web img{clip-path:inset(0 0 calc((1 - var(--k, 1)) * 100%) 0)}
-.sc-land{left:0;right:0;top:0;height:3px}
-.sc-land .bar{display:block;height:100%;width:calc(var(--sc-p, 0) * 100%);background:linear-gradient(90deg,#22C3D6,#5EE6A8);box-shadow:0 0 10px #22C3D6}
-.sc-land .st{position:fixed;right:16px;bottom:16px;padding:9px 14px;border-radius:999px;background:rgba(7,31,36,.92);border:1.5px solid #164650;color:#E8F4F6;font:600 12px Inter,sans-serif;display:flex;gap:8px;align-items:center}
-.sc-land .st i{width:12px;height:12px;border-radius:50%;border:2px solid #22C3D6;border-right-color:transparent;animation:scGira .7s linear infinite}
-.sc-land .st.ok i{border-color:#5EE6A8;animation:none;background:#5EE6A8}
-@keyframes scGira{to{transform:rotate(360deg)}}
 </style>
 
 </head>
@@ -179,28 +169,8 @@ var SITIOS = [
 var TABS = [['Animacion.dc.html', 'Animación', '#22C3D6'], ['Motion.dc.html', 'Motion', '#FFD23F'], ['Edicion.dc.html', 'Edición', '#FF7A5C'], ['MusicVisuals.dc.html', 'Visualizers', '#B79CFF'], ['Ilustracion.dc.html', 'Ilustración', '#5EE6A8'], ['Landing.dc.html', 'Landings', '#E8F4F6']];
 function letras(t, desde) { return t.split('').map(function (c, k) { return { c: c === ' ' ? ' ' : c, i: desde + k }; }); }
 class Component extends DCLogic {
-componentDidMount() { var self = this;
-var SC = self.scCfg = { sel: ".web", ez: "o", len: 0.6, deco: "<div class=\"sc-deco sc-land\" style=\"position: fixed\"><span class=\"bar\"></span><span class=\"st\"><i></i><b>Cargando… 0%</b></span></div>", tick: function (d, p, y, v, vh) { var st = d.firstChild.querySelector('.st'); var n = Math.round(p * 100); st.classList.toggle('ok', n >= 99); st.querySelector('b').textContent = n >= 99 ? 'Página lista ✓' : 'Cargando… ' + n + '%'; } };
-var scCl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
-var scEZ = { o: function (x) { return 1 - Math.pow(1 - x, 3); }, l: function (x) { return x; }, b: function (x) { var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
-var scReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var deco = document.createElement('div'); deco.className = 'sc-deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = SC.deco; document.body.appendChild(deco); self.scDeco = deco;
-var st = { y: window.scrollY || 0, v: 0 };
-var scPaso = function () {
-self.scRaf = requestAnimationFrame(scPaso);
-var vh = window.innerHeight || 800, de = document.documentElement;
-var y = Math.max(window.scrollY || 0, de.scrollTop || 0);
-var max = Math.max(1, de.scrollHeight - vh), p = scCl(y / max);
-st.v = st.v * .88 + Math.abs(y - st.y) * .12; st.y = y;
-de.style.setProperty('--sc-p', p.toFixed(4));
-var els = document.querySelectorAll(SC.sel);
-for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.top > vh * 1.3 || r.bottom < -vh * .3) { if (r.top > vh) els[i].style.setProperty('--k', '0'); continue; }
-var k = scReduce ? 1 : scEZ[SC.ez](scCl((vh * .97 - r.top) / (vh * SC.len))); els[i].style.setProperty('--k', k.toFixed(4)); }
-if (SC.tick && !scReduce) SC.tick(deco, p, y, st.v, vh);
-};
-this.scRaf = requestAnimationFrame(scPaso);
- this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
-componentWillUnmount() { cancelAnimationFrame(this.scRaf); if (this.scDeco && this.scDeco.parentNode) this.scDeco.parentNode.removeChild(this.scDeco);  window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
+componentDidMount() { var self = this; this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
+componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
 renderVals() {
 var st = this.state || {};
 var tabs = TABS.map(function (t) { var a = t[0] === 'Landing.dc.html'; return { href: t[0], label: t[1], estilo: 'text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; font-weight: 600; ' + (a ? 'background: ' + t[2] + '; color: #071F24' : 'color: #B9D6DB') }; });

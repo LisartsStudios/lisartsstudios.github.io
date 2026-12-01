@@ -71,15 +71,6 @@ html{scroll-behavior:smooth}
 .trazo-l{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:trazo .7s cubic-bezier(.6,0,.3,1) forwards;animation-delay:var(--d)}
 @media (prefers-reduced-motion:reduce){.boil{animation:none}.escribir{clip-path:none;animation:none}.trazo-l{stroke-dashoffset:0;animation:none}}
 @media (prefers-reduced-motion:reduce){.lt,.mosaico .tile,.mask > span,.entra,.fantasma,.track,.sticker,.bota,.escribe,.play,.abre{animation:none}.revela{display:none}}
-.sc-deco{position:fixed;z-index:90;pointer-events:none}@media (prefers-reduced-motion:reduce){.sc-deco{display:none}}
-
-.mosaico .tile{clip-path:inset(0 calc(max(0, 1 - var(--k, 1) * 1.6) * 100%) 0 0 round 18px);filter:grayscale(calc(1 - var(--k, 1))) contrast(calc(1 + (1 - var(--k, 1)) * .8)) brightness(calc(1 + (1 - var(--k, 1)) * .15))}
-.mosaico .tile::after{content:"";position:absolute;top:0;bottom:0;width:3px;left:calc(min(1, var(--k, 1) * 1.6) * 100%);background:#FFFFFF;box-shadow:0 0 10px #FFFFFF;opacity:calc((1 - var(--k, 1)) * 3);pointer-events:none;z-index:3}
-.sc-anim{right:18px;bottom:18px;width:118px;height:150px;border-radius:16px;background:rgba(7,31,36,.88);border:1.5px solid #164650;backdrop-filter:blur(6px)}
-.sc-anim .piso{position:absolute;left:14px;right:14px;bottom:34px;height:2px;background:#3E6E76}
-.sc-anim .bola,.sc-anim .fant{position:absolute;left:50%;bottom:36px;width:26px;height:26px;margin-left:-13px;border-radius:50%;transform-origin:50% 100%}
-.sc-anim .bola{background:#FF7A5C}.sc-anim .fant{border:1.5px dashed #22C3D6;box-sizing:border-box}
-.sc-anim .fr{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 11px ui-monospace,monospace;color:#8FC3CB;letter-spacing:.08em}
 </style>
 
 </head>
@@ -284,33 +275,8 @@ FANTASMAS.push({ x: q[0].toFixed(1), y: q[1].toFixed(1), o: (0.18 + i * 0.04).to
 })();
 function cat(id) { for (var i = 0; i < ESTANTES.length; i++) { if (ESTANTES[i].id === id) return ESTANTES[i]; } return ESTANTES[0]; }
 class Component extends DCLogic {
-componentDidMount() { var self = this;
-var SC = self.scCfg = { sel: ".mosaico .tile", ez: "o", len: 0.6, deco: "<div class=\"sc-deco sc-anim\" style=\"position: fixed\"><span class=\"fant\" style=\"opacity:.35\"></span><span class=\"fant\" style=\"opacity:.18\"></span><span class=\"bola\"></span><span class=\"piso\"></span><span class=\"fr\">FRAME 0000</span></div>", tick: function (d, p, y, v, vh) { var box = d.firstChild; var f = Math.floor(y / 6); var alt = function (fr) { var t = (fr % 24) / 24; return 4 * t * (1 - t); };
-var b = box.querySelector('.bola'), fs = box.querySelectorAll('.fant'); var h = alt(f), hs = [alt(f - 3), alt(f - 6)];
-var sq = h < .12 ? 1 - (0.12 - h) * 3 : 1, st = h < .12 ? 1 : 1 + (1 - h) * .0 + .1 * (h > .5 ? 0 : 1);
-b.style.transform = 'translateY(' + (-h * 76).toFixed(1) + 'px) scale(' + (2 - sq).toFixed(3) + ',' + sq.toFixed(3) + ')';
-for (var i = 0; i < 2; i++) fs[i].style.transform = 'translateY(' + (-hs[i] * 76).toFixed(1) + 'px)';
-box.querySelector('.fr').textContent = 'FRAME ' + ('000' + f).slice(-4); } };
-var scCl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
-var scEZ = { o: function (x) { return 1 - Math.pow(1 - x, 3); }, l: function (x) { return x; }, b: function (x) { var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
-var scReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var deco = document.createElement('div'); deco.className = 'sc-deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = SC.deco; document.body.appendChild(deco); self.scDeco = deco;
-var st = { y: window.scrollY || 0, v: 0 };
-var scPaso = function () {
-self.scRaf = requestAnimationFrame(scPaso);
-var vh = window.innerHeight || 800, de = document.documentElement;
-var y = Math.max(window.scrollY || 0, de.scrollTop || 0);
-var max = Math.max(1, de.scrollHeight - vh), p = scCl(y / max);
-st.v = st.v * .88 + Math.abs(y - st.y) * .12; st.y = y;
-de.style.setProperty('--sc-p', p.toFixed(4));
-var els = document.querySelectorAll(SC.sel);
-for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.top > vh * 1.3 || r.bottom < -vh * .3) { if (r.top > vh) els[i].style.setProperty('--k', '0'); continue; }
-var k = scReduce ? 1 : scEZ[SC.ez](scCl((vh * .97 - r.top) / (vh * SC.len))); els[i].style.setProperty('--k', k.toFixed(4)); }
-if (SC.tick && !scReduce) SC.tick(deco, p, y, st.v, vh);
-};
-this.scRaf = requestAnimationFrame(scPaso);
- this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
-componentWillUnmount() { cancelAnimationFrame(this.scRaf); if (this.scDeco && this.scDeco.parentNode) this.scDeco.parentNode.removeChild(this.scDeco);  window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
+componentDidMount() { var self = this; this.onScroll = function (e) { var t = e && e.target && e.target.scrollTop; var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t || 0); var on = y > 30; if (on !== !!(self.state && self.state.bajo)) self.setState({ bajo: on }); }; window.addEventListener('scroll', this.onScroll, { passive: true }); document.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); }
+componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); }
 renderVals() {
 var self = this;
 var st = this.state || {};
