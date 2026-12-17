@@ -167,6 +167,7 @@ html{scroll-behavior:smooth}
 <span class="info" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 14px; background: #071F24; display: flex; flex-direction: column; gap: 2px; text-align: left">
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: #FFFFFF">{{o.titulo}}</span>
 <span style="font-size: 12px; color: #8FC3CB">{{o.anio}} · {{o.rol}}</span>
+<sc-if value="{{o.hayEstreno}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 4px; padding: 5px 11px; border-radius: 999px; background: #FFD23F; color: #071F24; font-size: 11px; font-weight: 800; letter-spacing: 0.06em">{{o.estreno}}</span></sc-if>
 </span>
 </button>
 </sc-for>
@@ -210,6 +211,7 @@ html{scroll-behavior:smooth}
 <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: {{visor.color}}; color: #071F24; font-size: 12px; font-weight: 700">{{visor.cat}}</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #FFFFFF">{{visor.titulo}}</span>
 <span style="font-size: 14px; color: #B9D6DB">{{visor.anio}} · {{visor.rol}}</span>
+<sc-if value="{{visor.hayEstreno}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; padding: 5px 13px; border-radius: 999px; background: #FFD23F; color: #071F24; font-size: 13px; font-weight: 800; letter-spacing: 0.06em">{{visor.estreno}}</span></sc-if>
 <span style="font-size: 14px; line-height: 1.5; color: #8FC3CB">{{visor.desc}}</span>
 </div>
 <div style="display: flex; gap: 8px; align-items: center">
@@ -242,7 +244,7 @@ var OBRAS = [
 { cat: 'tesis', titulo: 'Stars in the City — la calle', anio: '2025', rol: 'Escenario 3D · render', desc: 'Render del escenario 3D de la tesis: la calle con el tránsito de noche.', img: 'media/f03411ac52cde306fedb8174230b3c4b.jpg', tam: 'n', ratio: '16 / 9' },
 { cat: 'tesis', titulo: 'Stars in the City — del dibujo al render', anio: '2025', rol: 'Proceso: líneas y render', desc: 'Cómo pasa un plano del dibujo de líneas al render final.', prev: 'media/d09a8f92265ab859e4cce9481855f89e.mp4', poster: 'media/996992ab5f2b0a7d8aed72b9602f4839.jpg', video: 'media/0f32bbdb87c432d9dff1e226321bdccd.mp4', tam: 'n', ratio: '16 / 9' },
 { cat: 'punto', titulo: '"El Punto" — Secuencia 1', anio: '2024', rol: 'Director de animación', desc: 'Secuencias animadas para el documental de Rueque Cine, con estreno previsto en 2026.', prev: 'media/d9b992becd3ae0bbc79d7f2dffb21e76.mp4', poster: 'media/b3625f2df602ca1dacea80ddf332ec1b.jpg', video: 'media/a5d9dd718b559153f352dc51c0b45f10.mp4', tam: 'w', ratio: '16 / 9' },
-{ cat: 'dios', titulo: 'Chiedo Solo a Dio — Teaser', anio: '2026', rol: 'Videoclip animado', desc: 'Teaser del videoclip animado de "Solo le pido a Dios" en italiano, de Diego Smolovich y Lito Vitale.', prev: 'media/e3a5c7b50c59a51effcab77e2355e9b3.mp4', poster: 'media/b764ecd8b97fe369a40ab540e1592b5f.jpg', video: 'media/b7921f337c177bc145f226bf6da77557.mp4', tam: 'g', ratio: '16 / 9' },
+{ cat: 'dios', titulo: 'Chiedo Solo a Dio — Teaser', anio: '2026', rol: 'Videoclip animado', desc: 'Teaser del videoclip animado de "Solo le pido a Dios" en italiano, de Diego Smolovich y Lito Vitale.', estreno: 'FECHA DE ESTRENO 25 DE DICIEMBRE', prev: 'media/e3a5c7b50c59a51effcab77e2355e9b3.mp4', poster: 'media/b764ecd8b97fe369a40ab540e1592b5f.jpg', video: 'media/b7921f337c177bc145f226bf6da77557.mp4', tam: 'g', ratio: '16 / 9' },
 { cat: 'personales', titulo: 'Reel Tren', anio: '2026', rol: 'Animación 2D', desc: 'Reel animado para redes.', prev: 'media/5892d6d36ce4374c1799bbddcbc0af4d.mp4', poster: 'media/7ce1aeae66ebed027b7405e2a4365a90.jpg', video: 'media/2e6cb54bb9a9d4261ffba91a04531c22.mp4', tam: 'a', ratio: '9 / 16' },
 { cat: 'punto', titulo: '"El Punto" — Secuencia 2', anio: '2024', rol: 'Director de animación', desc: 'Secuencias animadas para el documental de Rueque Cine.', prev: 'media/6ecab3a8ad2d4bc5371c549516f5e556.mp4', poster: 'media/6b541eef4d61993d303d3fd9111178cb.jpg', video: 'media/284d0c6ce80107fdd7a39b2d08f66ce4.mp4', tam: 'n', ratio: '16 / 9' },
 { cat: 'facultad', titulo: 'La Manzana de Cristal', anio: '2025', rol: 'Animación 2D · Pangolin Studios', desc: 'Cortometraje animado en 2D.', prev: 'media/fd0c4b9a57f6c257c2cd0aa59add241c.mp4', poster: 'media/c6a77b276896f6146a5b5f6f6ce832da.jpg', video: 'media/022f22516d1b2a6b5193507504abd0bd.mp4', tam: 'w', ratio: '16 / 9' },
@@ -286,7 +288,7 @@ var lista = [];
 OBRAS.forEach(function (o, i) { if (filtro === 'todos' || o.cat === filtro) lista.push({ o: o, i: i }); });
 var mosaico = lista.map(function (x, k) {
 var o = x.o, c = cat(o.cat);
-return { titulo: o.titulo, anio: o.anio, rol: o.rol, cat: c.n.replace(/"/g, ''), color: c.color, prev: o.prev, poster: o.poster, img: o.img, esImg: !!o.img, hayVideo: !!o.prev, sinVideo: !o.prev && !o.img, fondo: o.prev ? '#000000' : (k % 2 ? '#0B2E35' : '#123C44'), tam: (filtro === 'todos' && o.tam) ? o.tam : (o.ratio === '9 / 16' ? 'a' : TAM[k % TAM.length]), d: (k * 0.06).toFixed(2) + 's', abrir: function () { self.setState({ abierto: x.i }); } };
+return { titulo: o.titulo, anio: o.anio, rol: o.rol, estreno: o.estreno || '', hayEstreno: !!o.estreno, cat: c.n.replace(/"/g, ''), color: c.color, prev: o.prev, poster: o.poster, img: o.img, esImg: !!o.img, hayVideo: !!o.prev, sinVideo: !o.prev && !o.img, fondo: o.prev ? '#000000' : (k % 2 ? '#0B2E35' : '#123C44'), tam: (filtro === 'todos' && o.tam) ? o.tam : (o.ratio === '9 / 16' ? 'a' : TAM[k % TAM.length]), d: (k * 0.06).toFixed(2) + 's', abrir: function () { self.setState({ abierto: x.i }); } };
 });
 var filtros = [{ id: 'todos', n: 'Todos', color: '#E8F4F6' }].concat(ESTANTES).map(function (e) {
 var on = filtro === e.id;
@@ -312,7 +314,7 @@ mosaico: mosaico, filtros: filtros,
 tLinea1: letras('Animación', 0), tLinea2: letras('2D/3D', 9, '#22C3D6'), tVideoteca: letras('Videoteca', 0), tServicios: letras('Qué puedo hacer por vos', 0),
 servicios: ['Animación 2D', 'Animación 3D', 'Dirección de animación', 'Secuencias para cine y documental', 'Videoclips animados'],
 hayVisor: hay,
-visor: { titulo: o.titulo, anio: o.anio, rol: o.rol, desc: o.desc, video: o.video, poster: o.poster, img: o.img, esImg: !!o.img, hayVideo: !!o.video, sinVideo: !o.video && !o.img, ratio: o.ratio, cat: c.n.replace(/"/g, ''), color: c.color },
+visor: { titulo: o.titulo, anio: o.anio, rol: o.rol, estreno: o.estreno || '', hayEstreno: !!o.estreno, desc: o.desc, video: o.video, poster: o.poster, img: o.img, esImg: !!o.img, hayVideo: !!o.video, sinVideo: !o.video && !o.img, ratio: o.ratio, cat: c.n.replace(/"/g, ''), color: c.color },
 siguiente: function () { var k = 0; lista.forEach(function (x, j) { if (x.i === ab) k = j; }); self.setState({ abierto: lista[(k + 1) % lista.length].i }); },
 anterior: function () { var k = 0; lista.forEach(function (x, j) { if (x.i === ab) k = j; }); self.setState({ abierto: lista[(k - 1 + lista.length) % lista.length].i }); },
 cerrar: function () { self.setState({ abierto: null }); }
