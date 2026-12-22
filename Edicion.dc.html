@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lisarts Studios — Edición de video</title>
-<meta name="description" content="Lisandro Martínez Mendoza · Lisarts Studios — Animación 2D/3D, Motion Graphics, Edición de video, Visualizers e Ilustración.">
+<meta name="description" content="Lisandro Martínez Mendoza · Lisarts Studios — Animación 2D/3D, Motion Graphics, Community Manager, Landing Pages, Visualizers e Ilustración.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -257,7 +257,7 @@ var CLIPS = [
 { cuenta: 'lisarts', titulo: 'Reels Lisarts #5', tipo: 'Reel para mi cuenta · 2026', desc: 'Contenido para la cuenta de Lisarts Studios.', video: 'media/573a67c19d8969062f1a0f7dfcdd0ca9.mp4', poster: 'media/e40886432824e4ba6a56d666321020b2.jpg', tira: 'media/e40886432824e4ba6a56d666321020b2.jpg', dur: 12 }
 ];
 var TOMAS = ['media/2952803f9d33fdb73a90b6ca6d8bd823.jpg', 'media/968cc96a5019d7516c7c102d1246900b.jpg', 'media/399ad04db6a0c89c2c6172675fafe77f.jpg', 'media/1d221f988541db48ee215e086ea611df.jpg', 'media/9fe857c7850163406870b993d997c1ac.jpg', 'media/f51a45e7dc10f6d055437653738294f9.jpg'];
-var TABS = [['Animacion.dc.html', 'Animación', '#22C3D6'], ['Motion.dc.html', 'Motion', '#FFD23F'], ['Edicion.dc.html', 'Edición', '#FF7A5C'], ['MusicVisuals.dc.html', 'Visualizers', '#B79CFF'], ['Ilustracion.dc.html', 'Ilustración', '#5EE6A8'], ['Landing.dc.html', 'Landings', '#E8F4F6']];
+var TABS = [['Animacion.dc.html', 'Animación', '#22C3D6'], ['Motion.dc.html', 'Motion', '#FFD23F'], ['Community.dc.html', 'Community', '#FF7A5C'], ['MusicVisuals.dc.html', 'Visualizers', '#B79CFF'], ['Ilustracion.dc.html', 'Ilustración', '#5EE6A8']];
 function cuenta(id) { for (var i = 0; i < CUENTAS.length; i++) { if (CUENTAS[i].id === id) return CUENTAS[i]; } return CUENTAS[0]; }
 function delBin(id) { var r = []; CLIPS.forEach(function (c, i) { if (c.cuenta === id) r.push(i); }); return r; }
 function dos(n) { n = Math.floor(n); return n < 10 ? '0' + n : String(n); }

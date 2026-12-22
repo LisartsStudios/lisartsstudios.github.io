@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lisarts Studios — Lisandro Martínez Mendoza</title>
-<meta name="description" content="Lisandro Martínez Mendoza · Lisarts Studios — Animación 2D/3D, Motion Graphics, Edición de video, Visualizers e Ilustración.">
+<meta name="description" content="Lisandro Martínez Mendoza · Lisarts Studios — Animación 2D/3D, Motion Graphics, Community Manager, Landing Pages, Visualizers e Ilustración.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,6 +89,9 @@ html{scroll-behavior:smooth}
 @keyframes trTrazo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .tr-trazo{stroke-dasharray:1;stroke-dashoffset:1;animation:trTrazo 1s cubic-bezier(.6,0,.4,1) forwards}
 @media (prefers-reduced-motion:reduce){.mini-scroll{animation:none}.hoy-punto{animation:none}.mask > span,.entra,.salto,.squash,.sombra,.morph,.gira,.viaja,.kf,.corte,.eq,.trazo,.ring,.flota,.chip,.barra,.slot > span,.capa,.abre{animation:none}}
+.tiles5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.tiles5>*{grid-column:span 2 !important}.tiles5>*:nth-child(n+4){grid-column:span 3 !important}
+@media (max-width:960px){.tiles5{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles5>*,.tiles5>*:nth-child(n+4){grid-column:span 1 !important}.tiles5>*:nth-child(5){grid-column:span 2 !important}}
+@media (max-width:640px){.tiles5{grid-template-columns:1fr}.tiles5>*,.tiles5>*:nth-child(n){grid-column:span 1 !important}}
 </style>
 
 </head>
@@ -128,7 +131,7 @@ html{scroll-behavior:smooth}
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<p class="entra" style="--d: 0s; margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8FC3CB"><span class="kf" style="width: 10px; height: 10px; background: #FFD23F; transform: rotate(45deg)"></span>Animación · Motion Graphics · Edición</p>
+<p class="entra" style="--d: 0s; margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8FC3CB"><span class="kf" style="width: 10px; height: 10px; background: #FFD23F; transform: rotate(45deg)"></span>Animación · Motion Graphics · Community Manager</p>
 <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(40px, 6.6vw, 88px); line-height: 1.02; letter-spacing: -0.02em; color: #FFFFFF">
 <span class="mask"><span style="--d: .1s">Lisandro</span></span>
 <span class="mask"><span style="--d: .22s; color: #22C3D6">Martínez</span></span>
@@ -187,7 +190,7 @@ html{scroll-behavior:smooth}
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.02em; color: #FFFFFF">¿Qué querés ver?</h2>
 <p style="margin: 0; color: #8FC3CB; font-size: 16px">Cada sección tiene sus trabajos.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px">
+<div class="tiles5">
 
 <button type="button" class="tile" onClick="{{goAnim}}" style="all: unset; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 24px; background: #22C3D6; color: #071F24; text-decoration: none; min-height: 250px; box-sizing: border-box">
 <span class="ico" aria-hidden="true" style="position: relative; width: 70px; height: 70px; border-radius: 18px; background: #071F24; display: block; overflow: hidden"><span class="salto" style="position: absolute; left: 23px; bottom: 8px; width: 24px; height: 24px; --alto: -30px"><span class="squash" style="background: #22C3D6"></span></span></span>
@@ -205,11 +208,11 @@ html{scroll-behavior:smooth}
 <span style="font-weight: 700">Entrar →</span>
 </button>
 
-<button type="button" class="tile" onClick="{{goEdic}}" style="all: unset; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 24px; background: #FF7A5C; color: #071F24; text-decoration: none; min-height: 250px; box-sizing: border-box">
-<span class="ico" aria-hidden="true" style="width: 70px; height: 70px; border-radius: 18px; background: #071F24; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 10px; box-sizing: border-box"><span style="display: block; height: 8px; width: 60%; border-radius: 3px; background: #22C3D6"></span><span class="corte" style="display: block; height: 8px; width: 45%; border-radius: 3px; background: #FF7A5C"></span><span style="display: block; height: 8px; width: 80%; border-radius: 3px; background: #FFD23F"></span></span>
+<button type="button" class="tile" onClick="{{goComu}}" style="all: unset; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 24px; background: #FF7A5C; color: #071F24; text-decoration: none; min-height: 250px; box-sizing: border-box">
+<span class="ico" aria-hidden="true" style="position: relative; width: 70px; height: 70px; border-radius: 18px; background: #071F24; display: block; overflow: hidden"><span style="position: absolute; left: 10px; right: 10px; top: 12px; bottom: 10px; border-radius: 6px; background: #E8F4F6; overflow: hidden"><span style="position: absolute; left: 0; right: 0; top: 0; height: 9px; background: #164650; display: flex; gap: 2px; align-items: center; padding-left: 4px"><span style="width: 3px; height: 3px; border-radius: 50%; background: #FF7A5C"></span><span style="width: 3px; height: 3px; border-radius: 50%; background: #FFD23F"></span><span style="width: 3px; height: 3px; border-radius: 50%; background: #5EE6A8"></span></span><span class="mini-scroll" style="position: absolute; left: 5px; right: 5px; top: 13px; display: flex; flex-direction: column; gap: 4px"><span style="height: 10px; border-radius: 2px; background: #22C3D6"></span><span style="height: 4px; width: 70%; border-radius: 2px; background: #3E6E76"></span><span style="height: 6px; width: 45%; border-radius: 3px; background: #FF7A5C"></span><span style="height: 10px; border-radius: 2px; background: #B79CFF"></span><span style="height: 4px; width: 60%; border-radius: 2px; background: #3E6E76"></span><span style="height: 10px; border-radius: 2px; background: #22C3D6"></span></span></span></span>
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em">03</span>
-<span style="font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 800; line-height: 1.1">Edición de video</span>
-<span style="font-size: 15px; line-height: 1.45; flex-grow: 1">Reels, contenido de marca y corrección de color.</span>
+<span style="font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 800; line-height: 1.1">Community Manager y Landing Pages</span>
+<span style="font-size: 15px; line-height: 1.45; flex-grow: 1">Redes de punta a punta y páginas web para marcas.</span>
 <span style="font-weight: 700">Entrar →</span>
 </button>
 
@@ -229,14 +232,6 @@ html{scroll-behavior:smooth}
 <span style="font-weight: 700">Entrar →</span>
 </button>
 
-<button type="button" class="tile" onClick="{{goLand}}" style="all: unset; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 24px; background: #E8F4F6; color: #071F24; text-decoration: none; min-height: 250px; box-sizing: border-box">
-<span class="ico" aria-hidden="true" style="position: relative; width: 70px; height: 70px; border-radius: 18px; background: #071F24; display: block; overflow: hidden"><span style="position: absolute; left: 10px; right: 10px; top: 12px; bottom: 10px; border-radius: 6px; background: #E8F4F6; overflow: hidden"><span style="position: absolute; left: 0; right: 0; top: 0; height: 9px; background: #164650; display: flex; gap: 2px; align-items: center; padding-left: 4px"><span style="width: 3px; height: 3px; border-radius: 50%; background: #FF7A5C"></span><span style="width: 3px; height: 3px; border-radius: 50%; background: #FFD23F"></span><span style="width: 3px; height: 3px; border-radius: 50%; background: #5EE6A8"></span></span><span class="mini-scroll" style="position: absolute; left: 5px; right: 5px; top: 13px; display: flex; flex-direction: column; gap: 4px"><span style="height: 10px; border-radius: 2px; background: #22C3D6"></span><span style="height: 4px; width: 70%; border-radius: 2px; background: #3E6E76"></span><span style="height: 6px; width: 45%; border-radius: 3px; background: #FF7A5C"></span><span style="height: 10px; border-radius: 2px; background: #B79CFF"></span><span style="height: 4px; width: 60%; border-radius: 2px; background: #3E6E76"></span><span style="height: 10px; border-radius: 2px; background: #22C3D6"></span></span></span></span>
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em">06</span>
-<span style="font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 800; line-height: 1.1">Landing Pages</span>
-<span style="font-size: 15px; line-height: 1.45; flex-grow: 1">Páginas web para marcas: diseño, animación y armado.</span>
-<span style="font-weight: 700">Entrar →</span>
-</button>
-
 </div>
 </section>
 
@@ -252,7 +247,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #E8F4F6">Soy animador 2D/3D, motion designer y editor de video. Estudio Cine de Animación y PostProducción en Escuela Da Vinci, y combino animación, edición y motion graphics para que cada pieza cuente algo y funcione donde se va a ver.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #E8F4F6">Soy animador 2D/3D, motion designer y community manager. Estudio Cine de Animación y PostProducción en Escuela Da Vinci, y combino animación, edición y motion graphics para que cada pieza cuente algo y funcione donde se va a ver.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B9D6DB">Dirigí la animación del documental "El Punto" (Rueque Cine), trabajo con músicos dándole imagen a sus lanzamientos y hago contenido animado para marcas.</p>
 <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 6px">
 <sc-for list="{{software}}" as="s" hint-placeholder-count="7">
@@ -330,10 +325,9 @@ html{scroll-behavior:smooth}
 
 <a id="ir-Anim" href="Animacion.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Animación</a>
 <a id="ir-Motion" href="Motion.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Motion</a>
-<a id="ir-Edic" href="Edicion.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Edición</a>
+<a id="ir-Comu" href="Community.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Community Manager y Landing Pages</a>
 <a id="ir-Music" href="MusicVisuals.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Visualizers</a>
 <a id="ir-Ilus" href="Ilustracion.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Ilustración</a>
-<a id="ir-Land" href="Landing.dc.html" tabindex="-1" aria-hidden="true" style="display: none">Landing Pages</a>
 
 <sc-if value="{{tAnim}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden">
@@ -347,14 +341,6 @@ html{scroll-behavior:smooth}
 <sc-for list="{{lineas}}" as="l" hint-placeholder-count="14"><span class="tr-linea" style="position: absolute; left: 0; right: 0; top: {{l.top}}; height: {{l.h}}; background: {{l.c}}; transform-origin: {{l.o}}; animation-delay: {{l.d}}"></span></sc-for>
 </div>
 <span class="tr-tapa" style="position: absolute; inset: 0; background: #FFD23F; animation-delay: .75s"></span>
-</div>
-</sc-if>
-
-<sc-if value="{{tEdic}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; display: flex">
-<sc-for list="{{clips}}" as="c" hint-placeholder-count="6"><span class="tr-clip" style="flex: 1 1 0; background: {{c.c}}; animation-delay: {{c.d}}; border-right: 3px solid #071F24"></span></sc-for>
-<span class="tr-cabezal" style="position: absolute; top: 0; bottom: 0; width: 6px; background: #FFFFFF"></span>
-<span class="tr-tapa" style="position: absolute; inset: 0; background: #FF7A5C; animation-delay: .95s"></span>
 </div>
 </sc-if>
 
@@ -373,7 +359,7 @@ html{scroll-behavior:smooth}
 </sc-if>
 
 
-<sc-if value="{{tLand}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{tComu}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; display: flex; align-items: center; justify-content: center">
 <div class="tr-web" style="width: 100vw; height: 100vh; background: #E8F4F6; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 44px; flex: 0 0 auto; background: #164650; display: flex; align-items: center; gap: 8px; padding: 0 18px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF7A5C"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFD23F"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #5EE6A8"></span><span style="margin-left: 14px; height: 22px; flex: 0 1 380px; border-radius: 999px; background: #071F24"></span></div>
@@ -468,8 +454,8 @@ barraFondo: (this.state && this.state.bajo) ? 'rgba(7,31,36,0.55)' : 'rgba(7,31,
 bz: [g1.x, g1.y, g2.x, g2.y].map(r2).join(', '),
 g: { x1: X(g1), y1: Y(g1), x2: X(g2), y2: Y(g2), d: 'M0,130 C' + X(g1) + ',' + Y(g1) + ' ' + X(g2) + ',' + Y(g2) + ' 300,30', l1: (g1.x * 100) + '%', t1: (Y(g1) / 160 * 100) + '%', l2: (g2.x * 100) + '%', t2: (Y(g2) / 160 * 100) + '%' },
 presets: presets, agarrar1: arrastrar('g1'), agarrar2: arrastrar('g2'),
-goAnim: ir('Anim'), goMotion: ir('Motion'), goEdic: ir('Edic'), goMusic: ir('Music'), goIlus: ir('Ilus'), goLand: ir('Land'),
-tAnim: t === 'Anim', tMotion: t === 'Motion', tEdic: t === 'Edic', tMusic: t === 'Music', tIlus: t === 'Ilus', tLand: t === 'Land',
+goAnim: ir('Anim'), goMotion: ir('Motion'), goComu: ir('Comu'), goMusic: ir('Music'), goIlus: ir('Ilus'),
+tAnim: t === 'Anim', tMotion: t === 'Motion', tComu: t === 'Comu', tMusic: t === 'Music', tIlus: t === 'Ilus',
 lineas: LINEAS, clips: CLIPS, barras: BARRAS,
 chips: [
 { t: '22 años', pos: 'left: -10px; top: 30px', r: '-6deg', i: 0, bg: '#FFD23F' },
