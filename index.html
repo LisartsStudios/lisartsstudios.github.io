@@ -102,14 +102,14 @@ html{scroll-behavior:smooth}
 .clip-duo{position:relative;container-type:inline-size;margin-bottom:26px}
 .globo{position:absolute;z-index:3;margin:0;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:14px 20px 14px 14px;border-radius:22px;color:#071F24;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:opacity .4s}
 .globo::after{content:"";position:absolute;bottom:-11px;width:24px;height:16px;background:inherit;clip-path:polygon(0 0,100% 0,30% 100%)}
-.globo-av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#071F24;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.globo-av{flex:0 0 auto;display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;background:#071F24;border:3px solid #fff;box-sizing:border-box}
 .globo-a{right:-12px;top:-86px;animation:vuelaA 6s ease-in-out infinite}.globo-a::after{left:34px}
 .globo-b{right:calc(24% - 6px);bottom:-30px;animation:vuelaB 7s ease-in-out infinite}.globo-b::after{top:-11px;bottom:auto;right:40px;transform:scaleY(-1)}
 .globo-off{opacity:0}
 @keyframes vuelaA{0%,100%{transform:translate(0,0) rotate(3deg)}35%{transform:translate(-10px,-12px) rotate(1deg)}70%{transform:translate(6px,8px) rotate(4deg)}}
 @keyframes vuelaB{0%,100%{transform:translate(0,0) rotate(-3deg)}30%{transform:translate(12px,8px) rotate(-1.5deg)}65%{transform:translate(-8px,-12px) rotate(-4deg)}}
-@media (max-width:1080px){.clip-duo{margin-top:66px;margin-bottom:56px}.globo-a{top:-58px}.globo-b{bottom:-62px}}
-@media (max-width:760px){.globo blockquote{font-size:15px !important}.globo figcaption{font-size:13px !important}.globo-av{width:38px;height:38px}.clip-duo{margin-top:60px;margin-bottom:0;gap:62px}.globo{padding:11px 16px 11px 11px;gap:10px}.globo-a{right:-8px;top:-60px}.globo-b{right:auto;left:-8px;bottom:auto;top:calc(56.25cqw + 14px)}.globo-off{opacity:1}}
+@media (max-width:1080px){.clip-duo{margin-top:66px;margin-bottom:88px}.globo-a{top:-58px}.globo-b{bottom:-96px}}
+@media (max-width:760px){.globo blockquote{font-size:15px !important}.globo figcaption{font-size:13px !important}.globo-av{width:52px;height:52px}.clip-duo{margin-top:74px;margin-bottom:0;gap:80px}.globo{padding:11px 16px 11px 11px;gap:10px}.globo-a{right:-8px;top:-72px}.globo-b{right:auto;left:-8px;bottom:auto;top:calc(56.25cqw + 14px)}.globo-off{opacity:1}}
 @media (prefers-reduced-motion:reduce){.globo-a{animation:none;transform:rotate(3deg)}.globo-b{animation:none;transform:rotate(-3deg)}}
 </style>
 
@@ -146,8 +146,8 @@ html{scroll-behavior:smooth}
 <span style="position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; background: #FFD23F; color: #071F24; font-weight: 700; font-size: 16px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#071F24"><path d="M6 3v18l15-9z"></path></svg>Ver el videoclip completo</span></button></sc-if>
 </div>
 <video src="media/44d4028131d1881e8ab7b6e338a78a8b.mp4" poster="media/7f32d29fe3a07a00a32492694fdc3b3d.jpg" controls playsinline preload="none" aria-label="Teaser vertical de Chiedo Solo a Dio" class="clip-teaser"></video>
-<figure class="globo globo-a" style="background: #FFD23F"><span aria-hidden="true" class="globo-av" style="color: #FFD23F">LG</span><span style="display: flex; flex-direction: column; gap: 3px"><blockquote style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.15">“Me encantó”</blockquote><figcaption style="font-size: 14px; line-height: 1.3"><strong>León Gieco</strong> · letra y música</figcaption></span></figure>
-<figure class="globo globo-b {{globoOff}}" style="background: #22C3D6"><span aria-hidden="true" class="globo-av" style="color: #22C3D6">LV</span><span style="display: flex; flex-direction: column; gap: 3px"><blockquote style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.15">“Esto está ESPECTACULAR”</blockquote><figcaption style="font-size: 14px; line-height: 1.3"><strong>Lito Vitale</strong> · producción y arreglos</figcaption></span></figure>
+<figure class="globo globo-a" style="background: #FFD23F"><img class="globo-av" src="media/6aee00600e19614eaa3da84579108ec7.png" alt="" width="64" height="64"><span style="display: flex; flex-direction: column; gap: 3px"><blockquote style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.15">“Me encantó”</blockquote><figcaption style="font-size: 14px; line-height: 1.3"><strong>León Gieco</strong> · letra y música</figcaption></span></figure>
+<figure class="globo globo-b {{globoOff}}" style="background: #22C3D6"><img class="globo-av" src="media/4bfaa572a71cb8a49614d03a4ac20528.png" alt="" width="64" height="64"><span style="display: flex; flex-direction: column; gap: 3px"><blockquote style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.15">“Esto está ESPECTACULAR”</blockquote><figcaption style="font-size: 14px; line-height: 1.3"><strong>Lito Vitale</strong> · producción y arreglos</figcaption></span></figure>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600; font-size: 15px">
 <a href="https://www.youtube.com/watch?v=2exttmsVljw" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center">Verlo en YouTube ↗</a>
